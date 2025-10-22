@@ -1,0 +1,67 @@
+body {
+  background: radial-gradient(circle at center, #222 0%, #000 100%);
+  color: white;
+  font-family: "Segoe UI", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.container {
+  text-align: center;
+}
+
+.slot-grid {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px auto;
+}
+
+.reel {
+  width: 60px;
+  height: 180px; /* 3 символа */
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  box-shadow: 0 0 10px rgba(255,255,255,0.1);
+  position: relative;
+}
+
+.symbols {
+  display: flex;
+  flex-direction: column;
+}
+
+.cell {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  background-color: rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
+
+.cell.win {
+  animation: glow-bg 0.6s infinite alternate;
+}
+
+@keyframes glow-bg {
+  from { background-color: rgba(255, 215, 0, 0.4); }
+  to { background-color: rgba(255, 215, 0, 0.8); }
+}
+
+.spin-btn {
+  margin-top: 20px;
+  background: #ff4e50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  cursor: pointer
+}
